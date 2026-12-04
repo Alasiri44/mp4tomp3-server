@@ -1,0 +1,11 @@
+cat > .gitignore << 'EOF'
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+uploads/
+outputs/
+*.mp4
+*.mp3
+EOF
