@@ -150,23 +150,22 @@ def get_status(job_id: str):
 @app.route("/download/<job_id>", methods=["GET"])
 def download(job_id: str):
     job = jobs.get(job_id)
-
     if not job:
         return jsonify({"error": "Job not found"}), 404
-
     if job["status"] != "done":
         return jsonify({"error": "File not ready"}), 400
 
     output_path = job["output_path"]
     original_name = job.get("original_name", job_id)
+    download_name = f"{original_name}.mp3"
 
     return send_file(
         output_path,
         as_attachment=True,
-        download_name=f"{original_name}.mp3",
+        download_name=download_name,
         mimetype="audio/mpeg",
-        response_model=None
     )
+
 
 if __name__ == "__main__":
     app.run(port=5000)
